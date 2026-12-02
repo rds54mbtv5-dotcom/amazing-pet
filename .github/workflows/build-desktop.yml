@@ -26,42 +26,8 @@ jobs:
       - run: npm run check
       - run: npm test
 
-      - name: Package Windows app
-        if: matrix.platform == 'win32'
-        run: npm run package -- --platform=win32 --arch=x64
-
-      - name: Package and ad-hoc sign Apple Silicon app
-        if: matrix.platform == 'darwin'
-        run: |
-          node --input-type=module <<'NODE'
-          import { packager } from '@electron/packager';
-
-          await packager({
-            dir: '.',
-            name: 'amazing-pet',
-            out: 'dist',
-            overwrite: true,
-            asar: true,
-            ignore: [/^\/dist/, /^\/\.github/, /^\/tests/],
-            platform: 'darwin',
-            arch: 'arm64',
-            osxSign: {
-              identity: '-',
-              identityValidation: false,
-              preAutoEntitlements: false,
-              continueOnError: false,
-              // Ad-hoc signatures have no Developer Team ID. Electron's app
-              // processes need to load the bundled framework after download.
-              optionsForFile: filePath => ({
-                timestamp: 'none',
-                entitlements: filePath.endsWith('.app') ? [
-                  'com.apple.security.cs.allow-jit',
-                  'com.apple.security.cs.disable-library-validation'
-                ] : []
-              })
-            }
-          });
-          NODE
+      - name: Package desktop app
+        run: node scripts/package-desktop.mjs ${{ matrix.platform }}
 
       - name: Archive and verify Apple Silicon app
         if: matrix.platform == 'darwin'
