@@ -82,7 +82,7 @@ jobs:
           codesign --verify --deep --strict --verbose=2 "$app"
           for bundle in "$app" "$app"/Contents/Frameworks/*.app; do
             codesign --display --entitlements - --xml "$bundle" 2>/dev/null |
-              python3 -c 'import plistlib, sys; assert plistlib.load(sys.stdin.buffer)["com.apple.security.cs.disable-library-validation"] is True'
+              python3 -c 'import plistlib, sys; assert plistlib.loads(sys.stdin.buffer.read())["com.apple.security.cs.disable-library-validation"] is True'
           done
 
           APP_EXECUTABLE="$executable" node <<'NODE'
