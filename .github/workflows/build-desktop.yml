@@ -13,12 +13,8 @@ jobs:
         include:
           - os: windows-latest
             platform: win32
-            arch: x64
-            artifact: amazing-pet-Windows-x64
-          - os: macos-latest
+          - os: macos-15
             platform: darwin
-            arch: arm64
-            artifact: amazing-pet-macOS-arm64
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -29,10 +25,91 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm test
-      - run: npm run package -- --platform=${{ matrix.platform }} --arch=${{ matrix.arch }}
-      - uses: actions/upload-artifact@v4
+
+      - name: Package Windows app
+        if: matrix.platform == 'win32'
+        run: npm run package -- --platform=win32 --arch=x64
+
+      - name: Package and ad-hoc sign Apple Silicon app
+        if: matrix.platform == 'darwin'
+        run: |
+          npm run package -- --platform=darwin --arch=arm64 \
+            --osx-sign.identity=- --no-osx-sign.identityValidation \
+            --no-osx-sign.preAutoEntitlements --no-osx-sign.continueOnError
+
+      - name: Archive and verify Apple Silicon app
+        if: matrix.platform == 'darwin'
+        shell: bash
+        run: |
+          archive="dist/amazing-pet-macOS-arm64.zip"
+          # Keep the app bundle's executable modes and framework symlinks intact.
+          ditto -c -k --sequesterRsrc --keepParent \
+            dist/amazing-pet-darwin-arm64/amazing-pet.app "$archive"
+
+          extracted="$RUNNER_TEMP/amazing-pet-archive-check"
+          ditto -x -k "$archive" "$extracted"
+          app="$extracted/amazing-pet.app"
+          executable="$app/Contents/MacOS/amazing-pet"
+          test -x "$executable"
+          test "$(lipo -archs "$executable")" = arm64
+          test -L "$app/Contents/Frameworks/Electron Framework.framework/Versions/Current"
+          codesign --verify --deep --strict --verbose=2 "$app"
+
+          APP_EXECUTABLE="$executable" node <<'NODE'
+          const { createHash } = require('node:crypto');
+          const { readFileSync } = require('node:fs');
+          const assert = require('node:assert/strict');
+          const { _electron: electron } = require('playwright');
+
+          async function main() {
+            const app = await electron.launch({
+              executablePath: process.env.APP_EXECUTABLE,
+              args: [],
+              timeout: 30_000
+            });
+            try {
+              const window = await app.firstWindow({ timeout: 15_000 });
+              const pet = window.locator('img[src="pet.png"]');
+              await pet.waitFor({ state: 'visible', timeout: 10_000 });
+              await pet.evaluate(image => image.decode());
+
+              const bundledHash = await app.evaluate(async ({ app }) => {
+                const { createHash } = process.getBuiltinModule('node:crypto');
+                const { readFileSync } = process.getBuiltinModule('node:fs');
+                const { join } = process.getBuiltinModule('node:path');
+                return createHash('sha256')
+                  .update(readFileSync(join(app.getAppPath(), 'pet.png')))
+                  .digest('hex');
+              });
+              assert.equal(bundledHash,
+                createHash('sha256').update(readFileSync('pet.png')).digest('hex')
+              );
+              console.log('Packaged app opened and rendered the original pet image.');
+            } finally {
+              await app.close();
+            }
+          }
+
+          main().catch(error => {
+            console.error(error);
+            process.exitCode = 1;
+          });
+          NODE
+
+      - name: Upload Apple Silicon ZIP
+        if: matrix.platform == 'darwin'
+        uses: actions/upload-artifact@v7
         with:
-          name: ${{ matrix.artifact }}
+          path: dist/amazing-pet-macOS-arm64.zip
+          archive: false
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload Windows app
+        if: matrix.platform == 'win32'
+        uses: actions/upload-artifact@v4
+        with:
+          name: amazing-pet-Windows-x64
           path: dist/
           if-no-files-found: error
           retention-days: 14
