@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>艺知伴 · 非遗百科</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="renderer.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <img src="../pet.png" alt="" width="36" height="45">
+    <span>艺知伴</span><span class="section-name">非遗百科</span>
+  </header>
+  <main>
+    <p id="error" class="error" role="alert" hidden></p>
+    <section id="library" aria-labelledby="library-title">
+      <div class="banner">
+        <div>
+          <h1 id="library-title">非遗百科</h1>
+          <p>跟着小火人认识身边的老手艺、戏曲和节日。</p>
+        </div>
+        <div class="progress">
+          <label for="progress-bar">学习进度 <strong id="progress-text">—</strong></label>
+          <progress id="progress-bar" max="10" value="0"></progress>
+        </div>
+      </div>
+      <div class="filters">
+        <label>搜索非遗<input id="search" type="search" placeholder="试试「南通」或「剪纸」" maxlength="80" autocomplete="off"></label>
+        <label>分类<select id="category"><option value="">全部分类</option></select></label>
+      </div>
+      <p id="list-status" class="muted" role="status">正在加载知识卡片…</p>
+      <ul id="cards" class="cards"></ul>
+    </section>
+    <section id="detail" aria-labelledby="item-title" hidden></section>
+  </main>
+</body>
+</html>

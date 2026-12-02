@@ -1,6 +1,6 @@
-# 非遗小火苗 · 浏览器桌宠
+# 艺知伴桌宠 V1.1
 
-沿用本仓库的 HTML / CSS / JavaScript 和 GitHub Pages。当前主要入口是浏览器桌宠原型，不需要安装 Electron 或使用外部动画平台。
+项目提供 Windows x64、Apple 芯片 Mac 桌宠和 GitHub Pages 浏览器预览。桌面版内置非遗百科。
 
 唯一角色是仓库首次提交中的完整 `pet.png`，原文件未修改：火焰头发、五官、传统服饰及乐器都保留。页面没有额外的眼睛、腮红或手掌素材。所有角色动画均施加到 `.pet-art`，小型 Zzz 也绑定在这一容器中。
 
@@ -16,6 +16,14 @@ npm start
 ```
 
 然后打开终端输出的本地地址。也可直接打开 `index.html`，但建议用本地服务器获得稳定的位置存储行为。双击启动脚本和 `main.js` / `preload.js` 是之前保留的桌面入口；本次不新增桌面框架。旧桌面入口使用 `npm run start:desktop`。
+
+## 桌面版非遗百科
+
+右键点击小火人，选择 **非遗百科**。按分类或关键词查找卡片，阅读历史、技艺、学科小练习及来源，再做知识小测。每项三题，全部答对即完成。第一次完成时，小火人会用原有的开心动作庆祝。重开应用仍能查看进度和最近成绩。
+
+首批包含中国剪纸、皮影戏、京剧、苏绣、南京云锦织造技艺、昆曲、中国书法、南通蓝印花布印染技艺、中国传统制茶技艺和端午节。资料与原创教学示意图可离线使用。只有主动点击来源，才会在默认浏览器打开对应官方网页。
+
+学习记录保存在本地。退出后删除应用即可移除程序，如需同时清除进度，可按[数据库说明](docs/database.md)删除本地 SQLite 文件。[项目进度](docs/progress.md)记录本版范围与验证方式。
 
 ## 交互
 
@@ -70,4 +78,4 @@ npm run test:browser
 
 推送 `main` 后，现有 **Publish web preview** 工作流依次检查语法、运行状态测试、构建网页并在 Chromium 中运行交互测试，通过后才发布 GitHub Pages。也可在 Actions 手动运行该工作流。失败时不会替换当前已发布的网页。修改脚本和样式时不用另建网站。
 
-原有 **Build desktop pet** 工作流继续保留历史桌面构建，不是使用浏览器原型的前提。
+**Build desktop pet** 工作流构建 Windows x64 和 Apple 芯片 Mac 包，两端都验证原图、百科菜单、卡片、答题和进度持久化。Mac ZIP 解包后还验证架构、框架符号链接和签名，制品尚未 Apple 公证。可从 [GitHub Actions](https://github.com/rds54mbtv5-dotcom/amazing-pet/actions/workflows/build-desktop.yml) 的成功运行下载。

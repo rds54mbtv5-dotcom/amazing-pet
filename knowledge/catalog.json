@@ -1,0 +1,562 @@
+[
+  {
+    "id": "paper-cut",
+    "name": "中国剪纸",
+    "category": "传统美术",
+    "region": "中国多地",
+    "intro": "一张纸折一折、剪一剪，打开时就会露出花样。",
+    "history": "剪纸融入中国多个民族的日常生活和民俗活动。2009 年，中国剪纸列入联合国教科文组织人类非物质文化遗产代表作名录。",
+    "features": "艺人用剪刀或刻刀在纸上做出花纹，可以用窗花装点节日。",
+    "imageAlt": "红色对称窗花示意图",
+    "subjects": [
+      {
+        "name": "数学",
+        "activity": "把一张纸沿中线对折，展开后找出对称的图案。"
+      }
+    ],
+    "source": {
+      "name": "中国非物质文化遗产网 · 中国剪纸",
+      "url": "https://www.ihchina.cn/project_details/11784/"
+    },
+    "reviewStatus": "source-checked",
+    "questions": [
+      {
+        "id": "material",
+        "prompt": "剪纸主要用什么做？",
+        "options": [
+          "木板",
+          "纸",
+          "棉布"
+        ],
+        "answer": 1,
+        "explanation": "剪刀或刻刀在纸上留下图案。"
+      },
+      {
+        "id": "tool",
+        "prompt": "下列哪样可以用来刻纸？",
+        "options": [
+          "刻刀",
+          "毛笔",
+          "织梭"
+        ],
+        "answer": 0,
+        "explanation": "刻刀能刻出花纹，剪刀也能剪出图案。"
+      },
+      {
+        "id": "occasion",
+        "prompt": "剪纸在生活中可以用来做什么？",
+        "options": [
+          "织布",
+          "泡茶",
+          "装点窗户"
+        ],
+        "answer": 2,
+        "explanation": "窗花是剪纸的一种常见用途。"
+      }
+    ]
+  },
+  {
+    "id": "shadow",
+    "name": "皮影戏",
+    "category": "传统戏剧",
+    "region": "中国多地",
+    "intro": "布幕上的小人能走路、转身，还能配着乐器讲故事。",
+    "history": "戏本通过口述或文字流传，技艺在家庭、戏班和师徒之间传承。中国皮影戏于 2011 年列入人类非物质文化遗产代表作名录。",
+    "features": "艺人用杆操纵皮制或纸制影偶。灯光从半透明布幕后照来，观众在幕前看影偶的动作。",
+    "imageAlt": "布幕、灯光和影偶示意图",
+    "subjects": [
+      {
+        "name": "科学",
+        "activity": "把纸偶放在手电筒和墙之间，观察改变距离时影子的变化。"
+      }
+    ],
+    "source": {
+      "name": "联合国教科文组织 · 皮影戏",
+      "url": "https://ich.unesco.org/en/RL/chinese-shadow-puppetry-00421"
+    },
+    "reviewStatus": "source-checked",
+    "questions": [
+      {
+        "id": "handle",
+        "prompt": "艺人常用什么操纵影偶？",
+        "options": [
+          "操纵杆",
+          "针线",
+          "毛笔"
+        ],
+        "answer": 0,
+        "explanation": "操纵杆连着影偶，让关节能做出动作。"
+      },
+      {
+        "id": "screen",
+        "prompt": "观众通常在哪里看到影偶的动作？",
+        "options": [
+          "织机上",
+          "被灯光照亮的布幕上",
+          "墨盘里"
+        ],
+        "answer": 1,
+        "explanation": "灯光、影偶和半透明布幕一起形成画面。"
+      },
+      {
+        "id": "material",
+        "prompt": "影偶可用什么做？",
+        "options": [
+          "泥浆",
+          "米和茶叶",
+          "皮革或纸"
+        ],
+        "answer": 2,
+        "explanation": "艺人可以雕刻皮革或纸，做成能活动的影偶。"
+      }
+    ]
+  },
+  {
+    "id": "peking-opera",
+    "name": "京剧",
+    "category": "传统戏剧",
+    "region": "北京、天津、上海等地",
+    "intro": "听唱腔，看身段，演员正在用声音和动作讲故事。",
+    "history": "京剧传播到中国多地，北京、天津和上海是重要演出中心。2010 年列入人类非物质文化遗产代表作名录。",
+    "features": "京剧结合唱词、念白、舞台动作和武打，也就是常说的唱、念、做、打。音乐能设置节奏、表现人物。",
+    "imageAlt": "戏台与舞台脸谱示意图",
+    "subjects": [
+      {
+        "name": "音乐",
+        "activity": "看一小段演出，说说锣鼓和演员的动作怎样配合。"
+      }
+    ],
+    "source": {
+      "name": "联合国教科文组织 · 京剧",
+      "url": "https://ich.unesco.org/en/RL/peking-opera-00418?RL=00418"
+    },
+    "reviewStatus": "source-checked",
+    "questions": [
+      {
+        "id": "skills",
+        "prompt": "哪一组说的是京剧的表演方式？",
+        "options": [
+          "折、剪、刻、贴",
+          "唱、念、做、打",
+          "采、摊、揉、晒"
+        ],
+        "answer": 1,
+        "explanation": "演员用这些不同的方式表演人物和情节。"
+      },
+      {
+        "id": "place",
+        "prompt": "京剧的重要演出中心之一在哪里？",
+        "options": [
+          "北京",
+          "巴黎",
+          "伦敦"
+        ],
+        "answer": 0,
+        "explanation": "北京、天津和上海都是资料提到的演出中心。"
+      },
+      {
+        "id": "music",
+        "prompt": "舞台音乐能做什么？",
+        "options": [
+          "换服装",
+          "画背景",
+          "调节节奏和气氛"
+        ],
+        "answer": 2,
+        "explanation": "音乐可帮助营造气氛、塑造人物和推进情节。"
+      }
+    ]
+  },
+  {
+    "id": "su-embroidery",
+    "name": "苏绣",
+    "category": "传统美术",
+    "region": "江苏苏州",
+    "intro": "用针代替画笔，把一根根丝线绣成花瓣和羽毛。",
+    "history": "苏绣因苏州得名。宋代以来留存的绣品见证了针法的发展。2006 年列入首批国家级非物质文化遗产名录。",
+    "features": "艺人用不同针法表现质感，精细、雅洁是苏绣的典型风格。",
+    "imageAlt": "绣绷、花瓣与针线示意图",
+    "subjects": [
+      {
+        "name": "美术",
+        "activity": "用不同方向的彩色短线画一片花瓣，观察纹理有什么变化。"
+      }
+    ],
+    "source": {
+      "name": "中国非物质文化遗产网 · 苏绣",
+      "url": "https://www.ihchina.cn/project_details/13978"
+    },
+    "reviewStatus": "source-checked",
+    "questions": [
+      {
+        "id": "place",
+        "prompt": "苏绣的名字来自哪里？",
+        "options": [
+          "苏州",
+          "南京",
+          "南通"
+        ],
+        "answer": 0,
+        "explanation": "苏绣是苏州刺绣的简称。"
+      },
+      {
+        "id": "tool",
+        "prompt": "苏绣艺人用什么表现图案？",
+        "options": [
+          "刻刀和纸",
+          "针与丝线",
+          "皮影和操纵杆"
+        ],
+        "answer": 1,
+        "explanation": "改变针法和线的走向可以表现不同的纹理。"
+      },
+      {
+        "id": "evidence",
+        "prompt": "怎样了解过去的苏绣针法？",
+        "options": [
+          "看今天的天气",
+          "量龙舟长度",
+          "观察留存的古代绣品"
+        ],
+        "answer": 2,
+        "explanation": "古代实物留下了当时的针法和图案。"
+      }
+    ]
+  },
+  {
+    "id": "yunjin",
+    "name": "南京云锦织造技艺",
+    "category": "传统技艺",
+    "region": "江苏南京",
+    "intro": "两个人在同一台织机上合作，把彩线织成像云彩一样的图案。",
+    "history": "南京云锦曾用来制作龙袍等宫廷服装，今天也用于服饰、纪念品和古代丝织品复制。2009 年列入人类非物质文化遗产代表作名录。",
+    "features": "两位艺人分别操作织机的上下部分。织造前需设计纹样、准备织机和花本，用料可包含丝线和金线。",
+    "imageAlt": "织机和织出的几何花纹示意图",
+    "subjects": [
+      {
+        "name": "劳动",
+        "activity": "用两组纸条交替穿插，观察经纬线怎样形成花纹。"
+      }
+    ],
+    "source": {
+      "name": "联合国教科文组织 · 南京云锦织造技艺",
+      "url": "https://ich.unesco.org/en/RL/craftsmanship-of-nanjing-yunjin-brocade-00200?lang=en"
+    },
+    "reviewStatus": "source-checked",
+    "questions": [
+      {
+        "id": "workers",
+        "prompt": "几位艺人配合操作传统云锦大织机？",
+        "options": [
+          "一位",
+          "两位",
+          "五位"
+        ],
+        "answer": 1,
+        "explanation": "两位艺人分工操作织机的上部和下部。"
+      },
+      {
+        "id": "material",
+        "prompt": "织造云锦可用哪种材料？",
+        "options": [
+          "金线",
+          "玻璃片",
+          "黏土"
+        ],
+        "answer": 0,
+        "explanation": "云锦可使用丝线、金线等材料。"
+      },
+      {
+        "id": "use",
+        "prompt": "历史上南京云锦可用来制作什么？",
+        "options": [
+          "皮影布幕",
+          "茶叶竹篓",
+          "宫廷服装"
+        ],
+        "answer": 2,
+        "explanation": "龙袍等宫廷服装曾采用这项技艺。"
+      }
+    ]
+  },
+  {
+    "id": "kunqu",
+    "name": "昆曲",
+    "category": "传统戏剧",
+    "region": "江苏苏州昆山等地",
+    "intro": "一支竹笛、几句唱词，就能带你走进《牡丹亭》。",
+    "history": "昆曲在明代的江苏昆山发展起来。2001 年获联合国教科文组织宣布为代表作，2008 年纳入人类非物质文化遗产代表作名录。",
+    "features": "昆曲结合歌唱、念白、身段和表意动作，常用竹笛、小鼓、拍板等伴奏。",
+    "imageAlt": "昆曲竹笛与水袖示意图",
+    "subjects": [
+      {
+        "name": "语文",
+        "activity": "读一小段《牡丹亭》的介绍，说说演员可以怎样用动作表现心情。"
+      }
+    ],
+    "source": {
+      "name": "联合国教科文组织 · 昆曲",
+      "url": "https://ich.unesco.org/en/RL/kun-qu-opera-00004"
+    },
+    "reviewStatus": "source-checked",
+    "questions": [
+      {
+        "id": "place",
+        "prompt": "昆曲的早期发展与哪里有关？",
+        "options": [
+          "天津",
+          "南通",
+          "昆山"
+        ],
+        "answer": 2,
+        "explanation": "昆曲在明代的江苏昆山一带发展。"
+      },
+      {
+        "id": "play",
+        "prompt": "哪部是昆曲经典作品？",
+        "options": [
+          "《牡丹亭》",
+          "《绣谱》",
+          "《唐诗三百首》"
+        ],
+        "answer": 0,
+        "explanation": "《牡丹亭》和《长生殿》都是经典昆曲剧目。"
+      },
+      {
+        "id": "instrument",
+        "prompt": "哪件乐器常为昆曲伴奏？",
+        "options": [
+          "钢琴",
+          "竹笛",
+          "吉他"
+        ],
+        "answer": 1,
+        "explanation": "竹笛可配合唱腔和舞台动作。"
+      }
+    ]
+  },
+  {
+    "id": "calligraphy",
+    "name": "中国书法",
+    "category": "传统美术",
+    "region": "中国多地",
+    "intro": "同一个字可以写得端正，也可以写得轻快流动。",
+    "history": "书法长期用于记录和艺术表达，今天也在学校和师徒教学中传承。2009 年列入人类非物质文化遗产代表作名录。",
+    "features": "书写者用毛笔蘸墨写字。常见书体有篆、隶、草、行、楷，作品可以写在卷轴和扇面上。",
+    "imageAlt": "毛笔、墨和纸上的笔画示意图",
+    "subjects": [
+      {
+        "name": "语文",
+        "activity": "比较同一个字的楷书和行书写法，圈出笔画的差别。"
+      }
+    ],
+    "source": {
+      "name": "联合国教科文组织 · 中国书法",
+      "url": "https://ich.unesco.org/en/RL/chinese-calligraphy-00216"
+    },
+    "reviewStatus": "source-checked",
+    "questions": [
+      {
+        "id": "tool",
+        "prompt": "传统书法常用什么蘸墨？",
+        "options": [
+          "剪刀",
+          "毛笔",
+          "织梭"
+        ],
+        "answer": 1,
+        "explanation": "毛笔可以表现线条的粗细和节奏。"
+      },
+      {
+        "id": "style",
+        "prompt": "下面哪项是一种书体？",
+        "options": [
+          "楷书",
+          "云锦",
+          "皮影"
+        ],
+        "answer": 0,
+        "explanation": "篆、隶、草、行、楷都是书体。"
+      },
+      {
+        "id": "surface",
+        "prompt": "除了卷轴，作品还能写在哪里？",
+        "options": [
+          "只能写在黑板",
+          "只能写在练习本",
+          "扇面上"
+        ],
+        "answer": 2,
+        "explanation": "扇面、信件和卷轴都可以作为书法载体。"
+      }
+    ]
+  },
+  {
+    "id": "nantong-indigo",
+    "name": "南通蓝印花布印染技艺",
+    "category": "传统技艺",
+    "region": "江苏南通",
+    "intro": "蓝底白花的布可以做包袱、头巾，把花草纹样带进家里。",
+    "history": "南通的棉纺和蓝印花布制作长期相伴。这项技艺于 2006 年列入首批国家级非物质文化遗产名录。",
+    "features": "传统制作与手纺、手织、手染有关。布上的纹样有花草、动物和几何图形，蓝色与靛蓝有关。",
+    "imageAlt": "蓝底白花的布面示意图",
+    "subjects": [
+      {
+        "name": "美术",
+        "activity": "只用蓝色和白色画一个图案，看看重复排列的效果。"
+      }
+    ],
+    "source": {
+      "name": "中国非物质文化遗产网 · 南通蓝印花布印染技艺",
+      "url": "https://www.ihchina.cn/project_details/14296/"
+    },
+    "reviewStatus": "source-checked",
+    "questions": [
+      {
+        "id": "place",
+        "prompt": "这项蓝印花布技艺来自哪里？",
+        "options": [
+          "苏州",
+          "扬州",
+          "南通"
+        ],
+        "answer": 2,
+        "explanation": "这项国家级非遗由江苏省南通市申报。"
+      },
+      {
+        "id": "dye",
+        "prompt": "传统蓝色与哪种材料有关？",
+        "options": [
+          "由蓝草制得的靛蓝",
+          "面粉",
+          "茶汤"
+        ],
+        "answer": 0,
+        "explanation": "资料介绍了利用蓝草色素发展出靛蓝技艺的传统。"
+      },
+      {
+        "id": "use",
+        "prompt": "下面哪样可用蓝印花布做？",
+        "options": [
+          "毛笔杆",
+          "包袱",
+          "锣"
+        ],
+        "answer": 1,
+        "explanation": "包袱、被面和头巾都是这类布的传统用途。"
+      }
+    ]
+  },
+  {
+    "id": "tea",
+    "name": "中国传统制茶技艺",
+    "category": "传统技艺",
+    "region": "中国多地",
+    "intro": "刚摘下的茶叶，经过不同做法，能变成香气和形状各异的茶。",
+    "history": "制茶和分享茶的经验经由家庭和师徒传承。中国传统制茶技艺及其相关习俗于 2022 年列入人类非物质文化遗产代表作名录。",
+    "features": "这项非遗涉及茶园管理、采摘、手工加工、饮用和分享。资料列举绿茶、黄茶、黑茶、白茶、乌龙茶和红茶。",
+    "imageAlt": "茶叶和茶杯示意图",
+    "subjects": [
+      {
+        "name": "科学",
+        "activity": "观察两种干茶叶，分别记录颜色、形状和大小。"
+      }
+    ],
+    "source": {
+      "name": "联合国教科文组织 · 中国传统制茶技艺",
+      "url": "https://ich.unesco.org/en/RL/traditional-tea-processing-techniques-and-associated-social-practices-in-china-01884"
+    },
+    "reviewStatus": "source-checked",
+    "questions": [
+      {
+        "id": "step",
+        "prompt": "哪项属于与制茶有关的技艺？",
+        "options": [
+          "剪窗花",
+          "采摘茶叶",
+          "织金线"
+        ],
+        "answer": 1,
+        "explanation": "采摘与茶园管理、手工加工都和制茶有关。"
+      },
+      {
+        "id": "types",
+        "prompt": "资料列举了几类基本茶？",
+        "options": [
+          "三类",
+          "四类",
+          "六类"
+        ],
+        "answer": 2,
+        "explanation": "资料列举的是绿、黄、黑、白、乌龙和红茶。"
+      },
+      {
+        "id": "custom",
+        "prompt": "哪项属于与茶有关的习俗？",
+        "options": [
+          "用茶招待客人",
+          "给影偶装关节",
+          "用针绣花"
+        ],
+        "answer": 0,
+        "explanation": "茶在许多家庭和社区用于待客和交流。"
+      }
+    ]
+  },
+  {
+    "id": "dragon-boat",
+    "name": "端午节",
+    "category": "民俗",
+    "region": "中国多地，尤见于长江中下游",
+    "intro": "粽叶一开、龙舟鼓声一响，许多地方的端午节就热闹起来了。",
+    "history": "各地端午节的习俗和纪念人物有所不同。2009 年列入人类非物质文化遗产代表作名录。",
+    "features": "农历五月初五是端午节。吃粽子、赛龙舟、挂艾草和佩戴五彩丝线是不同地方可见的活动。",
+    "imageAlt": "龙舟、河水和粽子示意图",
+    "subjects": [
+      {
+        "name": "语文",
+        "activity": "问一位家人怎么过端午，写下你们家的一项习俗。"
+      }
+    ],
+    "source": {
+      "name": "联合国教科文组织 · 端午节",
+      "url": "https://ich.unesco.org/en/RL/the-dragon-boat-festival-00225"
+    },
+    "reviewStatus": "source-checked",
+    "questions": [
+      {
+        "id": "date",
+        "prompt": "端午节是哪一天？",
+        "options": [
+          "农历五月初五",
+          "农历正月十五",
+          "农历八月十五"
+        ],
+        "answer": 0,
+        "explanation": "端午节在农历五月初五。"
+      },
+      {
+        "id": "activity",
+        "prompt": "哪个活动常与端午有关？",
+        "options": [
+          "赏中秋月",
+          "赛龙舟",
+          "写新年春联"
+        ],
+        "answer": 1,
+        "explanation": "赛龙舟是一些地区常见的端午活动。"
+      },
+      {
+        "id": "region",
+        "prompt": "各地端午习俗都一样吗？",
+        "options": [
+          "必须完全一样",
+          "没有地方习俗",
+          "既有共同点，也有地方差别"
+        ],
+        "answer": 2,
+        "explanation": "有些习俗广泛流传，各地也有自己的故事和活动。"
+      }
+    ]
+  }
+]

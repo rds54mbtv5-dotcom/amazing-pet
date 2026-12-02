@@ -1,7 +1,21 @@
 const { app, BrowserWindow, ipcMain, Menu, screen } = require('electron');
 const path = require('node:path');
+const { createKnowledgeWindow } = require('./knowledge/window.cjs');
 let petWindow;
 let drag = null;
+let celebrationTimer;
+
+const knowledge = createKnowledgeWindow(app, visible => {
+  clearTimeout(celebrationTimer);
+  petWindow?.setAlwaysOnTop(!visible);
+}, () => {
+  if (!petWindow || petWindow.isDestroyed()) return;
+  clearTimeout(celebrationTimer);
+  petWindow.setAlwaysOnTop(true);
+  petWindow.moveTop();
+  petWindow.webContents.send('pet:learning-complete');
+  celebrationTimer = setTimeout(() => petWindow?.setAlwaysOnTop(false), 800);
+});
 
 app.whenReady().then(() => {
   petWindow = new BrowserWindow({
@@ -41,7 +55,11 @@ ipcMain.on('pet:drag-end', event => {
 ipcMain.on('pet:menu', event => {
   if (!fromPet(event)) return;
   drag = null;
-  Menu.buildFromTemplate([{ label: '退出', click: () => app.quit() }])
+  Menu.buildFromTemplate([
+    { label: '非遗百科', click: () => knowledge.open() },
+    { type: 'separator' },
+    { label: '退出', click: () => app.quit() }
+  ])
     .popup({ window: petWindow });
 });
 app.on('window-all-closed', () => app.quit());

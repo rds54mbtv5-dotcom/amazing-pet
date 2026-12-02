@@ -188,6 +188,12 @@ window.addEventListener('DOMContentLoaded', () => {
     cancel('hover');
   });
   listen(window, 'resize', () => place(x, y, true));
+  const stopLearningListener = desktop?.onLearningComplete?.(() => {
+    activity(true);
+    cancel('hover');
+    if (machine.play('happy')) showBubble('太棒啦！又认识了一项非遗！');
+  });
+  controller.signal.addEventListener('abort', () => stopLearningListener?.(), { once: true });
   listen(window, 'pet:celebrate', () => {
     if (pointer || paused) return;
     activity(true);

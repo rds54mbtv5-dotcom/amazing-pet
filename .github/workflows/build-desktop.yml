@@ -85,46 +85,11 @@ jobs:
               python3 -c 'import plistlib, sys; assert plistlib.loads(sys.stdin.buffer.read())["com.apple.security.cs.disable-library-validation"] is True'
           done
 
-          APP_EXECUTABLE="$executable" node <<'NODE'
-          const { createHash } = require('node:crypto');
-          const { readFileSync } = require('node:fs');
-          const assert = require('node:assert/strict');
-          const { _electron: electron } = require('playwright');
+          node tests/desktop-smoke.cjs "$executable"
 
-          async function main() {
-            const app = await electron.launch({
-              executablePath: process.env.APP_EXECUTABLE,
-              args: [],
-              timeout: 30_000
-            });
-            try {
-              const window = await app.firstWindow({ timeout: 15_000 });
-              const pet = window.locator('img[src="pet.png"]');
-              await pet.waitFor({ state: 'visible', timeout: 10_000 });
-              await pet.evaluate(image => image.decode());
-
-              const bundledHash = await app.evaluate(async ({ app }) => {
-                const { createHash } = process.getBuiltinModule('node:crypto');
-                const { readFileSync } = process.getBuiltinModule('node:fs');
-                const { join } = process.getBuiltinModule('node:path');
-                return createHash('sha256')
-                  .update(readFileSync(join(app.getAppPath(), 'pet.png')))
-                  .digest('hex');
-              });
-              assert.equal(bundledHash,
-                createHash('sha256').update(readFileSync('pet.png')).digest('hex')
-              );
-              console.log('Packaged app opened and rendered the original pet image.');
-            } finally {
-              await app.close();
-            }
-          }
-
-          main().catch(error => {
-            console.error(error);
-            process.exitCode = 1;
-          });
-          NODE
+      - name: Test packaged Windows app
+        if: matrix.platform == 'win32'
+        run: node tests/desktop-smoke.cjs dist/amazing-pet-win32-x64/amazing-pet.exe
 
       - name: Upload Apple Silicon ZIP
         if: matrix.platform == 'darwin'

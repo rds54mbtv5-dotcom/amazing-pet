@@ -1,0 +1,79 @@
+:root {
+  color-scheme: light;
+  font: 16px/1.55 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #3b261c;
+  background: #fff7eb;
+  --muted: #695045;
+  --paper: #fffcf8;
+  --line: #efdbcd;
+  --accent: #a33c20;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: .7; cursor: wait; }
+:focus-visible { outline: 3px solid #aa4220; outline-offset: 4px; }
+.topbar {
+  display: flex; align-items: center; gap: 12px; padding: 10px clamp(16px, 4vw, 44px);
+  font-weight: 750; background: #ffeddb; border-bottom: 1px solid var(--line);
+}
+.topbar img { object-fit: contain; }
+.section-name { padding-left: 12px; border-left: 1px solid #dcbca5; color: var(--muted); font-weight: 500; }
+main { max-width: 1060px; margin: auto; padding: 24px clamp(16px, 4vw, 44px) 55px; }
+h1, h2, p { margin: 0 0 10px; }
+h1 { font-size: clamp(1.65rem, 4vw, 2.15rem); line-height: 1.2; }
+h2 { font-size: 1.2rem; }
+.muted, .banner p { color: var(--muted); }
+.banner p { margin: 0; }
+.banner {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+  background: linear-gradient(125deg, #ffe5cf, #fff3e4);
+  border: 1px solid #f0d6c2; border-radius: 24px; padding: clamp(16px, 3vw, 27px);
+}
+.progress { min-width: 155px; background: var(--paper); padding: 10px 14px; border-radius: 15px; }
+.progress label { display: flex; justify-content: space-between; gap: 9px; }
+.progress progress { width: 100%; height: 9px; accent-color: #b84724; }
+.filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(110px, 27%); gap: 12px; margin: 18px 0 12px; }
+.filters label { display: grid; gap: 5px; font-weight: 700; }
+.filters input, .filters select {
+  width: 100%; min-height: 44px; padding: 7px 11px; color: inherit;
+  border: 1px solid #dcbba5; border-radius: 12px; background: var(--paper); font-weight: 400;
+}
+.cards {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 235px), 1fr)); gap: 14px;
+  padding: 0; margin: 0; list-style: none;
+}
+.card {
+  display: flex; flex-direction: column; align-items: stretch; gap: 7px;
+  width: 100%; height: 100%; padding: 12px; color: inherit; text-align: left;
+  border: 1px solid var(--line); border-radius: 18px; background: var(--paper);
+}
+.card:hover { border-color: #d08f70; box-shadow: 0 4px 14px #9b472815; }
+.card strong { font-size: 1.12rem; line-height: 1.4; }
+.card img, .art { width: 100%; aspect-ratio: 2 / 1; object-fit: contain; border-radius: 12px; background: #fff0df; }
+.tags { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 8px; }
+.tag { display: inline-block; width: fit-content; border-radius: 20px; padding: 2px 9px; color: #83331b; background: #ffe8d4; font-size: .82rem; }
+.done { color: #2c6140; background: #e4f1df; }
+.secondary, .primary, .source { min-height: 42px; border-radius: 12px; padding: 7px 14px; font-weight: 700; }
+.secondary { color: var(--accent); background: var(--paper); border: 1px solid #d9aa91; margin-bottom: 12px; }
+.primary { color: white; background: var(--accent); border: 1px solid var(--accent); }
+.primary:hover { background: #882e17; }
+.source { color: var(--accent); background: transparent; border: 0; padding-inline: 0; text-align: left; text-decoration: underline; }
+.detail-hero, .panel { padding: clamp(13px, 3vw, 24px); background: var(--paper); border: 1px solid var(--line); border-radius: 19px; }
+.detail-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 42%); align-items: center; gap: 16px; }
+.detail-hero h1 { margin-top: 8px; }
+.panel { margin-top: 14px; }
+.panel p:last-child { margin-bottom: 0; }
+.question { min-width: 0; margin: 0 0 15px; border: 1px solid var(--line); border-radius: 13px; padding: 8px 13px 13px; }
+.question legend { padding: 0 5px; font-weight: 700; }
+.option { display: flex; align-items: center; gap: 9px; padding: 7px 0; }
+.option input { accent-color: var(--accent); }
+.feedback, .result, .error { background: #fff0dc; border-radius: 12px; padding: 10px 13px; margin: 9px 0; }
+.feedback.correct { color: #234f33; background: #e8f3e4; }
+.error { color: #842a1d; background: #ffe9df; }
+@media (max-width: 560px) {
+  .detail-hero { grid-template-columns: 1fr; }
+  .detail-hero .art { max-height: 175px; }
+}
